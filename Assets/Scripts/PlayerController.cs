@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
         
         float moveX = 0f;
         float moveZ = 0f;
-        
+        float rotationSpeed = 0.4f;
         if (Keyboard.current.aKey.isPressed) moveX = -1f;
         if (Keyboard.current.dKey.isPressed) moveX = 1f;
         if(Keyboard.current.wKey.isPressed) moveZ = 1f;
@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
         Vector3 direction = new Vector3(moveX, 0f, moveZ).normalized;
         Vector3 velocity = direction * moveSpeed;
         
+        transform.forward = Vector3.Lerp(transform.forward, direction, rotationSpeed);
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
         
     }
